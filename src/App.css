@@ -1,0 +1,4 @@
+﻿:root { color-scheme: dark; }
+body { margin: 0; background: #0b1220; color: #e6edf7; font-family: system-ui, -apple-system, sans-serif; }
+.app { padding: max(24px, env(safe-area-inset-top)) 20px 24px; text-align: center; }
+.version { opacity: .5; font-size: .8rem; }
