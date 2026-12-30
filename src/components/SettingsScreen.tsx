@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { removeFromPool, setMastery, type Settings } from '../settings/settings.ts'
+import { removeFromPool, setMastery, toggleChampionRole, type Settings } from '../settings/settings.ts'
 import type { GameData } from '../types.ts'
 import { ROLES, ROLE_LABEL } from '../types.ts'
 import { ChampionIcon } from './ChampionIcon.tsx'
@@ -44,6 +44,17 @@ export function SettingsScreen({ data, settings, onChange }: Props) {
                     onClick={() => onChange(setMastery(settings, id, n))}
                   >
                     ★
+                  </button>
+                ))}
+              </div>
+              <div className="role-tags" role="group" aria-label={`Roles de ${c.name}`}>
+                {ROLES.map((r) => (
+                  <button
+                    key={r}
+                    className={`tag ${(settings.roles[id] ?? []).includes(r) ? 'on' : ''}`}
+                    onClick={() => onChange(toggleChampionRole(settings, id, r))}
+                  >
+                    {ROLE_LABEL[r]}
                   </button>
                 ))}
               </div>

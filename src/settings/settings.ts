@@ -5,9 +5,11 @@ export type Settings = {
   role: Role
   /** championId -> dominio de 1 (poco) a 5 (muy comodo) */
   pool: Record<string, number>
+  /** championId -> roles que juegas con el (el principal va primero) */
+  roles: Record<string, Role[]>
 }
 
-const KEY = 'draft-lol-settings-v1'
+const KEY = 'draft-lol-settings-v2'
 
 /**
  * Lista inicial segun la captura del usuario. Dominio por partidas jugadas:
@@ -27,6 +29,18 @@ export const DEFAULT_SETTINGS: Settings = {
     MasterYi: 2,
     Mordekaiser: 2,
   },
+  roles: {
+    Gwen: ['jungle', 'mid', 'top'],
+    Kayn: ['jungle'],
+    Briar: ['jungle'],
+    Shyvana: ['jungle'],
+    Lux: ['support', 'mid'],
+    Morgana: ['support'],
+    XinZhao: ['jungle', 'mid'],
+    Chogath: ['jungle'],
+    MasterYi: ['jungle'],
+    Mordekaiser: ['top', 'jungle'],
+  },
 }
 
 export function sanitize(raw: unknown): Settings {
@@ -40,7 +54,17 @@ export function sanitize(raw: unknown): Settings {
   } else {
     Object.assign(pool, DEFAULT_SETTINGS.pool)
   }
-  return { role, pool }
+  const roles: Record<string, Role[]> = {}
+  if (r.roles && typeof r.roles === 'object') {
+    for (const [id, v] of Object.entries(r.roles)) {
+      if (!(id in pool) || !Array.isArray(v)) continue
+      const valid = [...new Set(v)].filter((x): x is Role => ROLES.includes(x as Role))
+      if (valid.length) roles[id] = valid
+    }
+  } else if (!r.pool) {
+    Object.assign(roles, structuredClone(DEFAULT_SETTINGS.roles))
+  }
+  return { role, pool, roles }
 }
 
 export function loadSettings(storage: Pick<Storage, 'getItem'> = localStorage): Settings {
@@ -63,6 +87,22 @@ export const setMastery = (s: Settings, id: string, level: number): Settings => 
 
 export function removeFromPool(s: Settings, id: string): Settings {
   const pool = { ...s.pool }
+  const roles = { ...s.roles }
   delete pool[id]
-  return { ...s, pool }
+  delete roles[id]
+  return { ...s, pool, roles }
+}
+
+/** Activa o desactiva un rol de un campeon; el primero activado queda como principal. */
+export function toggleChampionRole(s: Settings, id: string, role: Role): Settings {
+  const cur = s.roles[id] ?? []
+  const next = cur.includes(role) ? cur.filter((r) => r !== role) : [...cur, role]
+  return { ...s, roles: { ...s.roles, [id]: next } }
+}
+
+/** Campeones de tu lista que juegas en un rol, de mas a menos dominio. */
+export function poolForRole(s: Settings, role: Role): string[] {
+  return Object.keys(s.pool)
+    .filter((id) => (s.roles[id] ?? []).includes(role))
+    .sort((a, b) => s.pool[b] - s.pool[a])
 }

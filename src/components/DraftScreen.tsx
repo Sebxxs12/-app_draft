@@ -1,11 +1,16 @@
 import { useState } from 'react'
 import type { Draft, SlotRef } from '../draft/draft.ts'
 import { LANE_ORDER, setSlot, usedChampions } from '../draft/draft.ts'
-import type { Settings } from '../settings/settings.ts'
+import { poolForRole, type Settings } from '../settings/settings.ts'
 import type { GameData } from '../types.ts'
 import { ROLE_LABEL } from '../types.ts'
 import { ChampionIcon } from './ChampionIcon.tsx'
 import { ChampionPicker } from './ChampionPicker.tsx'
+
+const rolePool = (s: Settings, index: number): Record<string, number> => {
+  const role = LANE_ORDER[index]
+  return Object.fromEntries(poolForRole(s, role).map((id) => [id, s.pool[id]]))
+}
 
 type Props = { data: GameData; settings: Settings; draft: Draft; onChange: (d: Draft) => void }
 
@@ -56,7 +61,7 @@ export function DraftScreen({ data, settings, draft, onChange }: Props) {
           title={titleFor(open)}
           champions={data.champions}
           version={version}
-          pool={open.side === 'ally' ? settings.pool : {}}
+          pool={open.side === 'ally' ? rolePool(settings, open.index) : {}}
           used={usedChampions(draft)}
           current={draft[open.side === 'ban' ? 'bans' : open.side][open.index]}
           onPick={(id) => {

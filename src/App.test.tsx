@@ -39,7 +39,7 @@ describe('App', () => {
   it('guarda el rol elegido en los ajustes', async () => {
     render(<App />)
     fireEvent.click(await screen.findByRole('button', { name: 'Ajustes' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Mid' }))
-    expect(JSON.parse(localStorage.getItem('draft-lol-settings-v1')!).role).toBe('mid')
+    fireEvent.click(screen.getAllByRole('button', { name: 'Mid' })[0])
+    expect(JSON.parse(localStorage.getItem('draft-lol-settings-v2')!).role).toBe('mid')
   })
 })

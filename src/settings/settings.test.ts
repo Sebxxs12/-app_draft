@@ -6,6 +6,8 @@ import {
   sanitize,
   saveSettings,
   setMastery,
+  toggleChampionRole,
+  poolForRole,
 } from './settings.ts'
 
 const memory = () => {
@@ -20,8 +22,9 @@ describe('settings', () => {
 
   it('guarda y recupera', () => {
     const st = memory()
-    saveSettings({ role: 'mid', pool: { Lux: 5 } }, st)
-    expect(loadSettings(st)).toEqual({ role: 'mid', pool: { Lux: 5 } })
+    const s = { role: 'mid' as const, pool: { Lux: 5 }, roles: { Lux: ['support' as const, 'mid' as const] } }
+    saveSettings(s, st)
+    expect(loadSettings(st)).toEqual(s)
   })
 
   it('ignora datos corruptos', () => {
@@ -30,12 +33,31 @@ describe('settings', () => {
   })
 
   it('sanea roles y dominios invalidos', () => {
-    expect(sanitize({ role: 'x', pool: { A: 9, B: 3 } })).toEqual({ role: 'jungle', pool: { B: 3 } })
+    expect(
+      sanitize({ role: 'x', pool: { A: 9, B: 3 }, roles: { B: ['top', 'zzz', 'top'], A: ['mid'] } }),
+    ).toEqual({ role: 'jungle', pool: { B: 3 }, roles: { B: ['top'] } })
   })
 
   it('cambia y quita dominio', () => {
-    const s = setMastery({ role: 'top', pool: {} }, 'Gwen', 4)
+    const s = setMastery({ role: 'top', pool: {}, roles: { Gwen: ['top'] } }, 'Gwen', 4)
     expect(s.pool.Gwen).toBe(4)
-    expect(removeFromPool(s, 'Gwen').pool).toEqual({})
+    expect(removeFromPool(s, 'Gwen')).toMatchObject({ pool: {}, roles: {} })
+  })
+
+  it('por defecto refleja los roles del usuario', () => {
+    expect(DEFAULT_SETTINGS.roles.Gwen).toEqual(['jungle', 'mid', 'top'])
+    expect(DEFAULT_SETTINGS.roles.Morgana).toEqual(['support'])
+  })
+
+  it('alterna roles de un campeon', () => {
+    let s = toggleChampionRole({ role: 'top', pool: { Kayn: 4 }, roles: { Kayn: ['jungle'] } }, 'Kayn', 'top')
+    expect(s.roles.Kayn).toEqual(['jungle', 'top'])
+    s = toggleChampionRole(s, 'Kayn', 'jungle')
+    expect(s.roles.Kayn).toEqual(['top'])
+  })
+
+  it('lista los campeones de un rol por dominio', () => {
+    expect(poolForRole(DEFAULT_SETTINGS, 'support')).toEqual(['Lux', 'Morgana'])
+    expect(poolForRole(DEFAULT_SETTINGS, 'jungle')[0]).toBe('Gwen')
   })
 })
