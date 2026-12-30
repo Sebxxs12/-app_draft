@@ -1,4 +1,4 @@
-﻿import react from '@vitejs/plugin-react'
+import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -11,6 +11,16 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,json,webmanifest}'],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/ddragon\.leagueoflegends\.com\/.*/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'ddragon', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 60 } },
+          },
+        ],
+      },
       includeAssets: ['apple-touch-icon.png'],
       manifest: {
         name: 'Asistente de Draft LoL',

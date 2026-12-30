@@ -1,4 +1,4 @@
-﻿# Plan de desarrollo: asistente de draft para LoL
+# Plan de desarrollo: asistente de draft para LoL
 
 29 dic 2026 Â· @Sebastian
 
@@ -87,9 +87,9 @@ Lee PLAN.md y AGENTS.md. Ejecuta solo la Fase 0: crea un proyecto React + TypeSc
 
 ### Fase 1: Datos y pantalla de draft
 
-- [ ] Script que descarga campeones, objetos y runas en espaÃ±ol desde Data Dragon
-- [ ] Pantalla con 5 aliados, 5 enemigos, bans, tu rol y bÃºsqueda rÃ¡pida
-- [ ] Ajustes con tu lista de campeones y tu dominio de cada uno
+- [x] Script que descarga campeones, objetos y runas en espaÃ±ol desde Data Dragon
+- [x] Pantalla con 5 aliados, 5 enemigos, bans, tu rol y bÃºsqueda rÃ¡pida
+- [x] Ajustes con tu lista de campeones y tu dominio de cada uno
 
 **Listo cuando:** registras un draft completo con una mano en menos de 30 segundos.
 
