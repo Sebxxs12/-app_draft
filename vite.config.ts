@@ -2,8 +2,8 @@
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// En GitHub Pages la app vive en /-app_draft/. Se puede cambiar con VITE_BASE.
-const base = process.env.VITE_BASE ?? '/-app_draft/'
+// Por defecto la app vive en la raíz (Vercel, Render). Para GitHub Pages usar VITE_BASE=/-app_draft/
+const base = process.env.VITE_BASE ?? '/'
 
 export default defineConfig({
   base,
@@ -36,3 +36,4 @@ export default defineConfig({
     globals: true,
   },
 })
+
