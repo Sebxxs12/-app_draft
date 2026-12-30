@@ -8,6 +8,7 @@ import {
   transformChampions,
   transformItems,
   transformRunes,
+  transformSpells,
 } from '../src/data/ddragon.ts'
 
 type Fetch = (url: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>
@@ -25,7 +26,8 @@ export async function updateData(opts: { fetch: Fetch; outDir: string; locale?: 
   const champions = transformChampions((await get(`${base}/champion.json`)) as never)
   const items = transformItems((await get(`${base}/item.json`)) as never)
   const runes = transformRunes((await get(`${base}/runesReforged.json`)) as never)
-  if (!champions.length || !items.length || !runes.length) {
+  const spells = transformSpells((await get(`${base}/summoner.json`)) as never)
+  if (!champions.length || !items.length || !runes.length || !spells.length) {
     throw new Error('Data Dragon devolvio datos vacios; no se escribe nada.')
   }
   const meta = { version, locale, updatedAt: new Date().toISOString() }
@@ -37,8 +39,9 @@ export async function updateData(opts: { fetch: Fetch; outDir: string; locale?: 
     write('champions.json', champions),
     write('items.json', items),
     write('runes.json', runes),
+    write('spells.json', spells),
   ])
-  return { meta, champions: champions.length, items: items.length, runes: runes.length }
+  return { meta, champions: champions.length, items: items.length, runes: runes.length, spells: spells.length }
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]

@@ -1,11 +1,20 @@
-import type { Champion, Item, RuneTree } from '../types.ts'
+import type { Champion, Item, RuneTree, Spell } from '../types.ts'
 
 export const DDRAGON = 'https://ddragon.leagueoflegends.com'
 
 type RawChampions = {
   data: Record<
     string,
-    { id: string; key: string; name: string; title: string; tags: string[]; image: { full: string } }
+    {
+      id: string
+      key: string
+      name: string
+      title: string
+      tags: string[]
+      image: { full: string }
+      info: { attack: number; defense: number; magic: number; difficulty: number }
+      stats: { attackrange: number }
+    }
   >
 }
 
@@ -39,6 +48,8 @@ export function transformChampions(raw: RawChampions): Champion[] {
       title: c.title,
       tags: c.tags,
       image: c.image.full,
+      info: c.info,
+      attackRange: c.stats.attackrange,
     }))
     .sort((a, b) => a.name.localeCompare(b.name, 'es'))
 }
@@ -57,6 +68,18 @@ export function transformItems(raw: RawItems): Item[] {
     .sort((a, b) => a.name.localeCompare(b.name, 'es'))
 }
 
+type RawSpells = {
+  data: Record<string, { id: string; name: string; modes: string[]; image: { full: string } }>
+}
+
+/** Hechizos de invocador disponibles en la Grieta del Invocador (modo CLASSIC). */
+export function transformSpells(raw: RawSpells): Spell[] {
+  return Object.values(raw.data)
+    .filter((s) => s.modes.includes('CLASSIC'))
+    .map((s) => ({ id: s.id, name: s.name, image: s.image.full }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'))
+}
+
 export function transformRunes(raw: RawRunes): RuneTree[] {
   return raw.map((t) => ({
     id: t.id,
@@ -71,3 +94,11 @@ export function transformRunes(raw: RawRunes): RuneTree[] {
 
 export const championImageUrl = (version: string, file: string) =>
   `${DDRAGON}/cdn/${version}/img/champion/${file}`
+
+export const itemImageUrl = (version: string, file: string) =>
+  `${DDRAGON}/cdn/${version}/img/item/${file}`
+
+export const spellImageUrl = (version: string, file: string) =>
+  `${DDRAGON}/cdn/${version}/img/spell/${file}`
+
+export const runeImageUrl = (icon: string) => `${DDRAGON}/cdn/img/${icon}`

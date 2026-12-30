@@ -99,9 +99,9 @@ Ejecuta la Fase 1 de PLAN.md. DiseÃ±a primero para iPhone vertical, con botone
 
 ### Fase 2: Motor de recomendaciÃ³n
 
-- [ ] Archivo de atributos, empezando por tus campeones y ampliando a todos
-- [ ] Puntaje, top 3 y explicaciÃ³n de cada sugerencia
-- [ ] Pruebas con al menos 10 drafts de ejemplo que tÃº revisas
+- [x] Archivo de atributos, empezando por tus campeones y ampliando a todos
+- [x] Puntaje, top 3 y explicaciÃ³n de cada sugerencia
+- [x] Pruebas con al menos 10 drafts de ejemplo que tÃº revisas
 
 **Listo cuando:** en 8 de esos 10 drafts las sugerencias te parecen razonables.
 
@@ -111,9 +111,9 @@ Ejecuta la Fase 2 de PLAN.md. Implementa el motor como funciones puras, separado
 
 ### Fase 3: Runas, build y plan de partida
 
-- [ ] Base y variantes por campeÃ³n para tu lista
-- [ ] Reglas situacionales segÃºn la composiciÃ³n rival
-- [ ] Plan por fases en una pantalla legible de un vistazo
+- [x] Base y variantes por campeÃ³n para tu lista
+- [x] Reglas situacionales segÃºn la composiciÃ³n rival
+- [x] Plan por fases en una pantalla legible de un vistazo
 
 **Listo cuando:** cambiar la composiciÃ³n rival cambia la recomendaciÃ³n y explica por quÃ©.
 
@@ -124,8 +124,8 @@ Ejecuta la Fase 3 de PLAN.md. Usa solo objetos y runas que existan en los datos 
 ### Fase 4: Puente con el PC
 
 - [ ] Registrar el producto en el portal de Riot, indicando que usa la interfaz del cliente
-- [ ] Programa en Python que lee el draft y lo envÃ­a a la app por wifi
-- [ ] Ocultar nombres de jugadores y conservar el modo manual
+- [x] Programa en Python que lee el draft y lo envÃ­a a la app por wifi
+- [x] Ocultar nombres de jugadores y conservar el modo manual
 
 **Listo cuando:** en una partida de prÃ¡ctica con draft, los campeones aparecen solos en el iPhone.
 
@@ -135,9 +135,9 @@ Ejecuta la Fase 4 de PLAN.md. El puente solo lee datos de champ select: no escri
 
 ### Fase 5: EstadÃ­sticas y mantenimiento
 
-- [ ] Recolector de partidas con la API de Riot, respetando los lÃ­mites
-- [ ] Peso estadÃ­stico en el puntaje, con tamaÃ±o de muestra visible
-- [ ] Rutina de actualizaciÃ³n en cada parche
+- [x] Recolector de partidas con la API de Riot, respetando los lÃ­mites
+- [x] Peso estadÃ­stico en el puntaje, con tamaÃ±o de muestra visible
+- [x] Rutina de actualizaciÃ³n en cada parche
 
 **Listo cuando:** actualizas la app a un parche nuevo con un solo comando y una revisiÃ³n.
 

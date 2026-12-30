@@ -5,6 +5,8 @@ export type Champion = {
   title: string
   tags: string[]
   image: string // nombre de archivo, p. ej. "Gwen.png"
+  info: { attack: number; defense: number; magic: number; difficulty: number }
+  attackRange: number
 }
 
 export type Item = {
@@ -14,6 +16,8 @@ export type Item = {
   image: string
   tags: string[]
 }
+
+export type Spell = { id: string; name: string; image: string }
 
 export type RuneEntry = { id: number; key: string; name: string; icon: string }
 export type RuneTree = {
@@ -31,6 +35,7 @@ export type GameData = {
   champions: Champion[]
   items: Item[]
   runes: RuneTree[]
+  spells: Spell[]
 }
 
 export type Role = 'top' | 'jungle' | 'mid' | 'adc' | 'support'

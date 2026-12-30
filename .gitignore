@@ -25,3 +25,6 @@ dist-ssr
 
 .vercel
 .env*
+
+.cache/
+bridge/__pycache__/

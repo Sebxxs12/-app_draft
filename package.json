@@ -10,7 +10,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "update-data": "node scripts/update-data.ts"
+    "update-data": "node scripts/update-data.ts",
+    "review-report": "node scripts/review-report.ts",
+    "collect-stats": "node scripts/collect-stats.ts",
+    "update-patch": "node scripts/update-patch.ts",
+    "bridge": "python bridge/server.py",
+    "bridge:sim": "python bridge/server.py --simulate"
   },
   "dependencies": {
     "react": "^19.3.1",

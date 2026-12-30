@@ -1,20 +1,29 @@
 import { useState } from 'react'
 import type { Draft, SlotRef } from '../draft/draft.ts'
 import { LANE_ORDER, setSlot, usedChampions } from '../draft/draft.ts'
+import type { Recommendation } from '../engine/recommend.ts'
 import { poolForRole, type Settings } from '../settings/settings.ts'
 import type { GameData } from '../types.ts'
 import { ROLE_LABEL } from '../types.ts'
 import { ChampionIcon } from './ChampionIcon.tsx'
 import { ChampionPicker } from './ChampionPicker.tsx'
+import { Recommendations } from './Recommendations.tsx'
 
 const rolePool = (s: Settings, index: number): Record<string, number> => {
   const role = LANE_ORDER[index]
   return Object.fromEntries(poolForRole(s, role).map((id) => [id, s.pool[id]]))
 }
 
-type Props = { data: GameData; settings: Settings; draft: Draft; onChange: (d: Draft) => void }
+type Props = {
+  data: GameData
+  settings: Settings
+  draft: Draft
+  recommendations: Recommendation[]
+  onChange: (d: Draft) => void
+  onInspect: (championId: string) => void
+}
 
-export function DraftScreen({ data, settings, draft, onChange }: Props) {
+export function DraftScreen({ data, settings, draft, recommendations, onChange, onInspect }: Props) {
   const [open, setOpen] = useState<SlotRef | null>(null)
   const byId = new Map(data.champions.map((c) => [c.id, c]))
   const version = data.meta.version
@@ -53,6 +62,7 @@ export function DraftScreen({ data, settings, draft, onChange }: Props) {
       </div>
       <h2>Bans</h2>
       <div className="bans">{draft.bans.map((_, i) => slot({ side: 'ban', index: i }, `Ban ${i + 1}`))}</div>
+      <Recommendations items={recommendations} byId={byId} version={version} onInspect={onInspect} />
       <button className="btn danger" onClick={() => confirm('¿Reiniciar el draft?') && onChange({ ally: Array(5).fill(null), enemy: Array(5).fill(null), bans: Array(10).fill(null) })}>
         Reiniciar draft
       </button>
